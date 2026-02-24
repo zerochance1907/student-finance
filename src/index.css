@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fix browser autofill white background ── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.95) inset !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff;
+  border-color: rgba(201, 169, 110, 0.4) !important;
+}
+
+/* ── Prevent iOS zoom on input focus (font-size must be >= 16px) ── */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* ── Remove iOS default input styling ── */
+input, select, textarea, button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 12px;
+}
+
+/* ── Smooth scrolling everywhere ── */
+* {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+/* ── Prevent horizontal overflow on mobile ── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ── Better touch targets ── */
+button {
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* ── Scrollbar styling (desktop) ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.3);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+/* ── Date input dark fix ── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+/* ── Select option dark fix ── */
+select option {
+  background: #0f172a !important;
+  color: #fff !important;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease;
+}
+
+/* ── Mobile: make tables scrollable ── */
+@media (max-width: 640px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Tighter padding on cards */
+  .rounded-2xl {
+    border-radius: 16px !important;
+  }
+
+  /* Nav buttons wrap nicely */
+  nav .flex.items-center.gap-2 {
+    gap: 6px !important;
+  }
+}
